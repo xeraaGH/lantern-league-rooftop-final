@@ -1,0 +1,22 @@
+/* Rooftop stage: the canvas is the whole show, letterboxed on a night sky. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0a1024; height: 100%; }
+#rooftop-stage {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px; padding: 10px;
+  background: radial-gradient(120% 90% at 50% 0%, #1b2a52 0%, #0a1024 62%);
+}
+#match-canvas {
+  width: min(1280px, 100%); height: auto; display: block;
+  border-radius: 14px; box-shadow: 0 24px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(255,214,140,.25);
+  background: #101c3a;
+}
+#fallback-note {
+  margin: 0; color: #9db4dd; font: 13px/1.5 system-ui, sans-serif; text-align: center;
+}
+/* Exact-fit windows (and screenshot renders) get the canvas edge to edge. */
+@media (max-height: 760px) {
+  #rooftop-stage { padding: 0; gap: 0; }
+  #fallback-note { display: none; }
+  #match-canvas { border-radius: 0; }
+}
